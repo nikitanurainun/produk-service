@@ -48,7 +48,7 @@ pipeline {
 
     post {
         success {
-            echo 'Produk Service Pipeline SUCCESS!'
+            echo 'Produk Service CI Automation SUCCESS!'
         }
 
         failure {

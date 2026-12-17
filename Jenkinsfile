@@ -44,11 +44,25 @@ pipeline {
                 bat 'mvnw.cmd package -DskipTests'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Membuat Docker Image Produk Service'
+                bat 'docker build -t abl-cicd/produk-service:latest .'
+            }
+        }
+
+        stage('Docker Image Verification') {
+            steps {
+                echo 'Memeriksa Docker Image Produk Service'
+                bat 'docker image inspect abl-cicd/produk-service:latest --format "{{.Id}}"'
+            }
+        }
     }
 
     post {
         success {
-            echo 'Produk Service CI Automation SUCCESS!'
+            echo 'Produk Service CI and Docker Build SUCCESS!'
         }
 
         failure {
